@@ -1,0 +1,12 @@
+{
+  "status": "bootstrap-candidate; verify source and transitive review before enforcement",
+  "public_only": true,
+  "public_runner_labels": [
+    "ubuntu-latest",
+    "ubuntu-24.04"
+  ],
+  "allowed_references": [
+    "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+    "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce"
+  ]
+}
