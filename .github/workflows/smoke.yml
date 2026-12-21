@@ -15,5 +15,18 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./actions/node-ci
+      - name: Smoke optional npm-version and setup-only mode
+        uses: ./actions/node-ci
+        with:
+          node-version: '24'
+          npm-version: '11'
+          install-dependencies: 'false'
+          run-lint: 'false'
+          run-tests: 'false'
+          run-build: 'false'
+      - name: Verify npm 11 active
+        run: |
+          npm_major="$(npm --version | cut -d. -f1)"
+          test "$npm_major" = "11"
   callable-smoke:
     uses: ./.github/workflows/node-ci.yml
