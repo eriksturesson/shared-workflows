@@ -1,6 +1,8 @@
 {
-  "status": "Native policy enabled for exact external refs, direct auditor. Transitive and package reviews remain separate.",
+  "status": "Native policy enabled for exact external refs, direct auditor with least-privilege permissions and trigger checks. Transitive and package reviews remain separate.",
   "public_only": true,
+  "require_explicit_permissions": true,
+  "forbid_pull_request_target": true,
   "public_runner_labels": [
     "ubuntu-latest",
     "ubuntu-24.04"

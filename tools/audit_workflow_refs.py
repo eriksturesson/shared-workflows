@@ -44,6 +44,10 @@ def audit(root, policy):
     allowed = set(policy["allowed_references"])
     allowed_runners = set(policy["public_runner_labels"])
     refs, violations = [], []
+
+    for entry in sorted(allowed):
+        if not isinstance(entry, str) or not (SHA.fullmatch(entry) or DIGEST.fullmatch(entry)):
+            violations.append(dict(file="policy", context="allowed_references", reason=f"allowlist entry must use a full commit SHA or container digest: {entry!r}"))
     visited = set()
 
     def fail(path, context, reason):
@@ -108,6 +112,21 @@ def audit(root, policy):
         try:
             data = read_yaml(path)
             if workflow:
+                if policy.get("require_explicit_permissions"):
+                    perms = data.get("permissions")
+                    if not isinstance(perms, dict):
+                        fail(path, "permissions", "workflow must declare an explicit least-privilege top-level permissions mapping")
+                    elif any(v == "write-all" for v in perms.values()):
+                        fail(path, "permissions", "write-all permission is forbidden")
+                if policy.get("forbid_pull_request_target"):
+                    triggers = data.get("on")
+                    has_prt = (
+                        triggers == "pull_request_target"
+                        or (isinstance(triggers, list) and "pull_request_target" in triggers)
+                        or (isinstance(triggers, dict) and "pull_request_target" in triggers)
+                    )
+                    if has_prt:
+                        fail(path, "on", "pull_request_target trigger is forbidden in public shared workflows")
                 jobs = data.get("jobs")
                 if not isinstance(jobs, dict):
                     raise ValueError("workflow has no jobs mapping")

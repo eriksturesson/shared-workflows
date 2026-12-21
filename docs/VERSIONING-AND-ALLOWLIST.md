@@ -20,7 +20,11 @@ Design an independent security validation workflow: actionlint/semantic workflow
 
 ## Status
 
-Policy proposal awaiting enforcement/settings review and tested implementation. No production release exists yet.
+Enforced in production as of 2026-12-21:
+- Immutable releases `v1.0.0` and `v1.1.0` published on GitHub (`immutable: true`).
+- Active branch ruleset (`Protect default branch`) enforces required CI checks (`reference-policy.yml`, `smoke.yml`).
+- Fail-closed direct-reference auditor (`tools/audit_workflow_refs.py`) enforces exact 40-char SHA allowlist, approved static hosted runner labels, explicit top-level `permissions:` mappings, and forbids `pull_request_target`.
+- Official vendor Actions catalog and private trust-boundary controls are tracked in `eriksturesson/shared-workflows-private`.
 
 Sources:
 - https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository
