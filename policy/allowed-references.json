@@ -8,6 +8,6 @@
   "allowed_references": [
     "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
     "actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce",
-    "eriksturesson/shared-workflows/actions/node-ci@b5e044378d59a3aab5b799a29740f239945797a5"
+    "eriksturesson/shared-workflows/actions/node-ci@cdbb678b434cf09593dcda3d9f996e4585b6f120"
   ]
 }

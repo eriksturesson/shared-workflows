@@ -5,6 +5,12 @@ on:
       node-version:
         type: string
         default: '24'
+      npm-version:
+        type: string
+        default: ''
+      install-dependencies:
+        type: boolean
+        default: true
       run-lint:
         type: boolean
         default: true
@@ -26,9 +32,11 @@ jobs:
         with:
           persist-credentials: false
       - name: Node checks
-        uses: eriksturesson/shared-workflows/actions/node-ci@b5e044378d59a3aab5b799a29740f239945797a5
+        uses: eriksturesson/shared-workflows/actions/node-ci@cdbb678b434cf09593dcda3d9f996e4585b6f120
         with:
           node-version: ${{ inputs.node-version }}
+          npm-version: ${{ inputs.npm-version }}
+          install-dependencies: ${{ inputs.install-dependencies }}
           run-lint: ${{ inputs.run-lint }}
           run-tests: ${{ inputs.run-tests }}
           run-build: ${{ inputs.run-build }}
