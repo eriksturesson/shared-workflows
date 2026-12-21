@@ -13,13 +13,13 @@ Ten local unit tests passed (allowed, unknown, moving tag, self-hosted, dynamic 
 **Limitations:**
 - Direct references only; external actions and nested external workflow chains still require separate transitive review or dependency lock evidence.
 - Does not inspect shell scripts/downloaded binary or package/container dependencies, permissions, triggers, logs/secrets, Dockerfile/Helm or report vulnerability scan results. Those require purpose-built checks.
-- No CI enforcement or repository Actions allowlist settings are changed by the script. It does not execute workflow code. Prepare reviewed hash-pinned Python tooling before adding a required CI check.
+- The script does not change settings or execute workflow code. The policy workflow runs on GitHub-hosted Ubuntu 24.04 with a PyPI SHA-256 locked CPython 3.12 x86-64 wheel (requirements-audit-ci.txt), and runs the unit tests and direct reference audit. Native repository Actions policy separately requires full commit SHAs and limits non-owner actions to exact allowlisted entries. Required status check configuration still needs verification.
 - No consumer has migrated. Keep private consumer lists and internal refs out of public docs.
 - Store approvals, versions, provenance, scope, and exceptions alongside the machine-readable policy. The candidate allowlist is not a blanket grant to GitHub Marketplace or Docker organizations.
 
 ---
 ### AI attribution
-**Last AI action:** Created
+**Last AI action:** Updated
 **Agent:** ChatGPT
 **Model:** not exposed
 **Runtime:** ChatGPT
