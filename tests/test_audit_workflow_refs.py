@@ -53,5 +53,20 @@ class TestAudit(unittest.TestCase):
         (self.root / ".github/workflows/reusable.yml").write_text("jobs:\n  ci:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: " + GOOD + "\n")
         self.assertEqual(audit(self.root, POLICY)["violations"], [])
 
+    def test_require_explicit_permissions(self):
+        strict = {**POLICY, "require_explicit_permissions": True}
+        self.step(GOOD)
+        self.assertTrue(audit(self.root, strict)["violations"])
+        self.wf(f"name: test\npermissions:\n  contents: read\njobs:\n  ci:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: {GOOD}\n")
+        self.assertEqual(audit(self.root, strict)["violations"], [])
+    def test_forbid_pull_request_target(self):
+        strict = {**POLICY, "forbid_pull_request_target": True}
+        self.wf(f"name: test\non:\n  pull_request_target:\njobs:\n  ci:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: {GOOD}\n")
+        self.assertTrue(audit(self.root, strict)["violations"])
+    def test_policy_rejects_movable_allowlist_entry(self):
+        bad_policy = {**POLICY, "allowed_references": ["actions/checkout@v7"]}
+        self.step(GOOD)
+        self.assertTrue(audit(self.root, bad_policy)["violations"])
+
 if __name__ == "__main__":
     unittest.main()
