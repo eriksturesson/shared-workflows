@@ -5,6 +5,14 @@ inputs:
     description: Node.js version
     required: false
     default: '24'
+  npm-version:
+    description: Optional numeric npm version to install globally before npm ci (e.g. 11 or 11.4.2)
+    required: false
+    default: ''
+  install-dependencies:
+    description: Run npm ci
+    required: false
+    default: 'true'
   run-lint:
     description: Run npm run lint
     required: false
@@ -25,7 +33,21 @@ runs:
       with:
         node-version: ${{ inputs.node-version }}
         cache: npm
+    - name: Upgrade npm (optional)
+      if: inputs.npm-version != ''
+      shell: bash
+      env:
+        TARGET_NPM_VERSION: ${{ inputs.npm-version }}
+      run: |
+        set -euo pipefail
+        if [[ ! "$TARGET_NPM_VERSION" =~ ^[0-9]+(\.[0-9]+){0,2}$ ]]; then
+          echo "Invalid npm-version: must be numeric major/minor/patch (e.g. 11 or 11.4.2)" >&2
+          exit 1
+        fi
+        npm install --global "npm@${TARGET_NPM_VERSION}"
+        npm --version
     - name: Install locked dependencies
+      if: inputs.install-dependencies == 'true'
       shell: bash
       run: npm ci
     - name: Lint
