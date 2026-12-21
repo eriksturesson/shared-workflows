@@ -1,0 +1,44 @@
+name: Node CI steps
+description: Install Node and run a project's existing npm quality checks without deployment permissions.
+inputs:
+  node-version:
+    description: Node.js version
+    required: false
+    default: '24'
+  run-lint:
+    description: Run npm run lint
+    required: false
+    default: 'true'
+  run-tests:
+    description: Run npm test
+    required: false
+    default: 'true'
+  run-build:
+    description: Run npm run build
+    required: false
+    default: 'true'
+runs:
+  using: composite
+  steps:
+    - name: Set up Node
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+      with:
+        node-version: ${{ inputs.node-version }}
+        cache: npm
+    - name: Install locked dependencies
+      shell: bash
+      run: npm ci
+    - name: Lint
+      if: inputs.run-lint == 'true'
+      shell: bash
+      run: npm run lint
+    - name: Test
+      if: inputs.run-tests == 'true'
+      shell: bash
+      env:
+        CI: 'true'
+      run: npm test
+    - name: Build
+      if: inputs.run-build == 'true'
+      shell: bash
+      run: npm run build
